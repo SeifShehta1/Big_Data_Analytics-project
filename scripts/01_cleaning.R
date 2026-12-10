@@ -4,7 +4,7 @@ data <- read.csv("data/student_dropout.csv", na.strings = "",
 
 # ---------- 2. Understand the structure ----------
 print(dim(data))
-names(data)
+print(names(data))
 str(data)
 head(data)
 summary(data)
