@@ -84,41 +84,41 @@ print(outlier_report)
 clean <- data
 
 # 8.1 Fix invalid values
-for (col in c("age_at_enrollment", "study_hours_week",
-              "part_time_job_hours", "commute_km")) {
-  if (is.numeric(clean[[col]])) {
-    idx <- !is.na(clean[[col]]) & clean[[col]] < 0
-    clean[[col]][idx] <- abs(clean[[col]][idx])
-  }
-}
+#for (col in c("age_at_enrollment", "study_hours_week",
+#              "part_time_job_hours", "commute_km")) {
+# if (is.numeric(clean[[col]])) {
+#    idx <- !is.na(clean[[col]]) & clean[[col]] < 0
+ #   clean[[col]][idx] <- abs(clean[[col]][idx])
+  #}
+#}
 
-if (is.numeric(clean$attendance_pct)) {
-  idx <- !is.na(clean$attendance_pct) & clean$attendance_pct > 100
-  clean$attendance_pct[idx] <- 100
-}
+#if (is.numeric(clean$attendance_pct)) {
+# idx <- !is.na(clean$attendance_pct) & clean$attendance_pct > 100
+# clean$attendance_pct[idx] <- 100
+#}
 
-if (is.numeric(clean$sem1_credits_passed_pct)) {
-  idx <- !is.na(clean$sem1_credits_passed_pct) & clean$sem1_credits_passed_pct > 100
-  clean$sem1_credits_passed_pct[idx] <- 100
-}
+#if (is.numeric(clean$sem1_credits_passed_pct)) {
+# idx <- !is.na(clean$sem1_credits_passed_pct) & clean$sem1_credits_passed_pct > 100
+# clean$sem1_credits_passed_pct[idx] <- 100
+#}
 
 # 8.2 Missing values
-for (col in names(clean)) {
-  if (anyNA(clean[[col]])) {
-    if (is.numeric(clean[[col]])) {
-      clean[[col]][is.na(clean[[col]])] <- median(clean[[col]], na.rm = TRUE)
-    } else {
-      tbl <- table(clean[[col]], useNA = "no")
-      if (length(tbl) > 0) {
-        mode_val <- names(which.max(tbl))
-        clean[[col]][is.na(clean[[col]])] <- mode_val
-      }
-    }
-  }
-}
+# (col in names(clean)) {
+#  if (anyNA(clean[[col]])) {
+#    if (is.numeric(clean[[col]])) {
+#      clean[[col]][is.na(clean[[col]])] <- median(clean[[col]], na.rm = TRUE)
+#    } else {
+#     tbl <- table(clean[[col]], useNA = "no")
+#      if (length(tbl) > 0) {
+#        mode_val <- names(which.max(tbl))
+#        clean[[col]][is.na(clean[[col]])] <- mode_val
+#      }
+#    }
+#  }
+#}
 
 # 8.3 Remove duplicate rows
-clean <- clean[!duplicated(clean), ]
+#clean <- clean[!duplicated(clean), ]
 
 # 8.4 Drop the identifier
 clean$student_id <- NULL
