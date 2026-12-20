@@ -8,15 +8,7 @@ test.data <- data.frame(X_test, dropout = y_test)
 
 # 2. Train the Decision Tree
 dt_model <- ctree(
-  dropout ~ age_at_enrollment + gender + program +
-    international + first_generation +
-    high_school_gpa + admission_score +
-    scholarship + tuition_debt +
-    financial_aid_usd_k + commute_km +
-    sem1_gpa + sem1_credits_passed_pct +
-    attendance_pct + study_hours_week +
-    part_time_job_hours + lms_logins_week +
-    ai_tool_hours_week + stress_index,
+  dropout ~ .,
   data = train.data
 )
 
