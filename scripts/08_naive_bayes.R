@@ -1,26 +1,21 @@
-
 # Naive Bayes Classification
-
 library(e1071)
-library(caret)
-
 source("scripts/05_classification.R")
 
-# 1. Train the Naive Bayes model
-set.seed(42)
+# 1. Prepare training and testing data
+train.data <- data.frame(X_train, dropout = y_train)
+test.data <- data.frame(X_test, dropout = y_test)
 
-nb_model <- naiveBayes(
+# 2. Train the Naive Bayes model
+Classifier <- naiveBayes(
   dropout ~ .,
-  data = data.frame(X_train, dropout = y_train)
+  data = train.data
 )
 
-# 2. Predict on the test set
-nb_predictions <- predict(nb_model, newdata = X_test)
+# 3. Predict on the test set
+Output <- predict(Classifier, test.data)
 
-# 3. Evaluate the model
-confusionMatrix(
-  nb_predictions,
-  y_test,
-  positive = "Yes",
-  mode = "prec_recall"
-)
+# 4. Evaluate the model
+Tab <- table(Output, test.data$dropout)
+
+print(Tab)

@@ -1,29 +1,25 @@
-
 # SVM Classification
-
 library(e1071)
-library(caret)
-
 source("scripts/05_classification.R")
 
-# 1. Train the SVM model
-set.seed(42)
+# 1. Prepare training and testing data
+train.data <- data.frame(X_train, dropout = y_train)
+test.data <- data.frame(X_test, dropout = y_test)
 
+# 2. Train the SVM model
 svm_model <- svm(
   dropout ~ .,
-  data = data.frame(X_train, dropout = y_train),
-  type = "C-classification",
-  kernel = "radial",
-  scale = TRUE
+  data = train.data,
+  kernel = "radial"
 )
 
-# 2. Predict on the test set
-svm_predictions <- predict(svm_model, newdata = X_test)
+# 3. Predict on the test set
+svm_predictions <- predict(svm_model, test.data)
 
-# 3. Evaluate the model
-confusionMatrix(
-  svm_predictions,
-  y_test,
-  positive = "Yes",
-  mode = "prec_recall"
+# 4. Evaluate the model
+tab <- table(
+  Predicted = svm_predictions,
+  Actual = test.data$dropout
 )
+
+print(tab)
