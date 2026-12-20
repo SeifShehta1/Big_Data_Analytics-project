@@ -13,7 +13,7 @@ dt_model <- ctree(
 )
 
 # 3. Plot the tree
-plot(dt_model, type = "simple")
+#plot(dt_model, type = "simple")
 
 # 4. Predict on the test set
 dt_predictions <- predict(dt_model, newdata = test.data)
