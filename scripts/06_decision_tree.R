@@ -1,24 +1,30 @@
+
 # Decision Tree Classification
+
 library(party)
 library(caret)
 
 source("scripts/05_classification.R")
 
-# 1. Train with 5-fold cross-validation
+# 1. Train the Decision Tree
 set.seed(42)
-dt_model <- train(
-  x = X_train, y = y_train,
-  method = "ctree",
-  trControl = trainControl(method = "cv", number = 5),
-  tuneGrid = data.frame(mincriterion = 0.95)
+
+dt_model <- ctree(
+  dropout ~ .,
+  data = data.frame(X_train, dropout = y_train),
+  controls = ctree_control(mincriterion = 0.95)
 )
-print(dt_model)   # cross-validation accuracy
 
 # 2. Plot the final tree
-plot(dt_model$finalModel, type = "simple")
+plot(dt_model, type = "simple")
 
-# 3. Evaluate on the test set
+# 3. Predict on the test set
 dt_predictions <- predict(dt_model, newdata = X_test)
 
-confusionMatrix(dt_predictions, y_test,
-                positive = "Yes", mode = "prec_recall")
+# 4. Evaluate the model
+confusionMatrix(
+  dt_predictions,
+  y_test,
+  positive = "Yes",
+  mode = "prec_recall"
+)

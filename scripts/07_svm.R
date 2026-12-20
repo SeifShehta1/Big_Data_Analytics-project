@@ -1,29 +1,26 @@
 
 # SVM Classification
 
+library(e1071)
 library(caret)
-library(kernlab)
 
 source("scripts/05_classification.R")
 
-# 1. Train with 5-fold cross-validation
+# 1. Train the SVM model
 set.seed(42)
 
-svm_model <- train(
+svm_model <- svm(
   dropout ~ .,
   data = data.frame(X_train, dropout = y_train),
-  method = "svmRadial",
-  trControl = trainControl(method = "cv", number = 5),
-  metric = "Accuracy",
-  tuneLength = 3,
-  preProcess = c("center", "scale")
+  type = "C-classification",
+  kernel = "radial",
+  scale = TRUE
 )
 
-print(svm_model)
-
-# 2. Evaluate on the test set
+# 2. Predict on the test set
 svm_predictions <- predict(svm_model, newdata = X_test)
 
+# 3. Evaluate the model
 confusionMatrix(
   svm_predictions,
   y_test,
